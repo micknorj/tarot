@@ -389,6 +389,7 @@ a:focus-visible {
   background-repeat: no-repeat;
 }
 
+.site-header,
 .site-footer,
 .shell {
   position: relative;
@@ -397,6 +398,44 @@ a:focus-visible {
   margin-inline: auto;
 }
 
+.site-header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  animation: headerEnter 900ms var(--ease-out) both;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+  color: var(--muted);
+}
+
+.language-divider {
+  width: 1px;
+  height: 0.9rem;
+  background: rgba(217, 189, 118, 0.24);
+}
+
+.language-button {
+  border: 0;
+  padding: 0.45rem;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.language-button[aria-pressed="true"] {
+  color: var(--gold-light);
+}
+
+.language-button:hover {
+  color: var(--text);
+}
 
 .shell {
   flex: 1 0 auto;
@@ -1124,6 +1163,10 @@ html[lang="th"] .position-label {
   letter-spacing: 0.04em;
 }
 
+@keyframes headerEnter {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @keyframes heroEnter {
   from { opacity: 0; transform: translateY(22px) scale(0.985); }
@@ -1259,7 +1302,6 @@ html[lang="th"] .position-label {
 @media (max-width: 760px) {
   .privacy-note { white-space: normal; }
   .reading-actions { flex-wrap: wrap; }
-  body.is-reading .shell { padding-top: 0; }
   .result-card { grid-template-columns: 1fr; }
   .result-card-visual { width: min(220px,72vw); justify-self: center; }
   .site-footer { width: min(100% - 1.2rem,1220px); margin-top: 24px; padding: 14px 8px 12px; }
@@ -1278,7 +1320,7 @@ html[lang="th"] .position-label {
 }
 
 @media (max-width: 390px) {
-  .site-footer, .shell { width: min(100% - 1.2rem,1220px); }
+  .site-header, .site-footer, .shell { width: min(100% - 1.2rem,1220px); }
   .deck { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 
