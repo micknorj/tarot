@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080914">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+  >
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="A private Major Arcana tarot reading experience with no accounts, analytics, storage, or external runtime services.">
+  <title>Mick's Arcana — Tarot</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="is-home">
+  <div class="ambient" aria-hidden="true">
+    <span class="aurora aurora-one"></span>
+    <span class="aurora aurora-two"></span>
+    <span class="celestial-ring ring-two"></span>
+    <div class="celestial-dial" aria-hidden="true">
+      <span class="dial-aura"></span>
+      <span class="celestial-dial-layer dial-boundary"></span>
+      <span class="celestial-dial-layer dial-ticks"></span>
+      <span class="celestial-dial-layer dial-zodiac"></span>
+      <span class="celestial-dial-layer dial-cross"></span>
+      <span class="celestial-dial-layer dial-triangles"></span>
+      <span class="celestial-dial-layer dial-diamond"></span>
+      <span class="celestial-dial-layer dial-orbit"></span>
+      <span class="celestial-dial-layer dial-constellation"></span>
+      <span class="celestial-dial-layer dial-phases"></span>
+      <span class="celestial-dial-layer dial-core-orbit"></span>
+      <span class="celestial-dial-core">✦</span>
+    </div>
+    <span class="stars-static"></span>
+  </div>
+
+  <main class="shell">
+    <section class="hero" id="introView">
+      <p class="eyebrow">Major Arcana · 22 cards</p>
+      <h1>
+        <span class="title-line">Keep the question with you.</span>
+        <span class="title-line">Let the cards meet it.</span>
+      </h1>
+      <p class="hero-copy">
+        Hold your question in mind. Choose the reading that feels right.
+      </p>
+
+      <div class="reading-options" role="group" aria-label="Reading type">
+        <button class="reading-option" type="button" data-reading-size="1">
+          <span class="reading-option-glow" aria-hidden="true"></span>
+          <span class="reading-option-count">1</span>
+          <span class="reading-option-copy">
+            <strong>One card</strong>
+            <small>One clear message for the question you hold</small>
+          </span>
+          <span class="reading-option-arrow" aria-hidden="true">↗</span>
+        </button>
+
+        <button class="reading-option" type="button" data-reading-size="3">
+          <span class="reading-option-glow" aria-hidden="true"></span>
+          <span class="reading-option-count">3</span>
+          <span class="reading-option-copy">
+            <strong>Three cards</strong>
+            <small>See what unfolds, what complicates it, and where to step next</small>
+          </span>
+          <span class="reading-option-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <p class="privacy-note">
+        Your question stays with you. This application uses no analytics, cookies, browser storage, accounts, or external runtime services.
+      </p>
+    </section>
+
+    <section class="reading-view" id="readingView" hidden>
+      <div class="reading-heading">
+        <div>
+          <p class="eyebrow" id="readingEyebrow"></p>
+          <h2 id="readingInstruction"></h2>
+        </div>
+      </div>
+
+      <div class="deck-status" aria-live="polite" id="deckStatus"></div>
+      <div class="deck-stage">
+        <div class="deck" id="deck" aria-label="Tarot deck"></div>
+      </div>
+
+      <div class="reading-actions">
+        <button class="primary-button" type="button" id="revealButton" disabled>
+          <span>Reveal reading</span>
+        </button>
+        <button class="secondary-button" type="button" id="restartButton">Start over</button>
+      </div>
+
+      <section class="result" id="result" hidden aria-live="polite">
+        <div class="result-heading">
+          <p class="eyebrow">The cards you chose</p>
+          <h2>Take your time. Read what they bring into focus.</h2>
+        </div>
+        <div id="resultCards" class="result-cards"></div>
+        <article class="synthesis" id="synthesis" hidden>
+          <div class="synthesis-mark" aria-hidden="true">✦</div>
+          <div>
+            <p class="eyebrow">Read together</p>
+            <p id="synthesisText"></p>
+          </div>
+        </article>
+        <div class="result-actions">
+          <button class="secondary-button" type="button" id="closeReadingButton">
+            <span>Close the reading</span>
+          </button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-note">Tarot is presented as symbolic reflection, not a guarantee of future events.</p>
+    <p class="footer-credit">© 2026 Mick · Mick's Arcana · <a href="https://github.com/micknorj" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  </footer>
+
+  <script src="assets/core.js" defer></script>
+  <script src="assets/cards.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
