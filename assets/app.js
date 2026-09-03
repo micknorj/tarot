@@ -165,7 +165,6 @@
       const back = document.createElement("span");
       const backSeal = document.createElement("span");
       const front = document.createElement("span");
-      const image = document.createElement("img");
       const positionBadge = document.createElement("span");
 
       button.type = "button";
@@ -182,19 +181,12 @@
       backSeal.textContent = "✦";
       front.className = "tarot-card-face tarot-card-front";
       front.dataset.cardId = card.id;
+      front.dataset.image = getCardImagePath(card);
       front.setAttribute("aria-hidden", "true");
-      image.className = "tarot-card-image";
-      image.src = getCardImagePath(card);
-      image.alt = "";
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.fetchPriority = "low";
-      image.draggable = false;
       positionBadge.className = "tarot-card-position";
       positionBadge.setAttribute("aria-hidden", "true");
 
       back.append(backSeal);
-      front.append(image);
       inner.append(back, front);
       button.append(inner, positionBadge);
       button.addEventListener("click", () => toggleCard(index));
@@ -247,15 +239,14 @@
     });
   }
 
-  function prioritizeCardFace(index) {
-    const image = elements.readingView.querySelector(`.tarot-card[data-index="${index}"] .tarot-card-image`);
+  function prepareCardFace(index) {
+    const front = elements.readingView.querySelector(`.tarot-card[data-index="${index}"] .tarot-card-front`);
 
-    if (!image) {
+    if (!front || front.style.backgroundImage) {
       return;
     }
 
-    image.loading = "eager";
-    image.fetchPriority = "high";
+    front.style.backgroundImage = `url("${front.dataset.image}")`;
   }
 
   function toggleCard(index) {
@@ -268,7 +259,7 @@
     if (existingPosition !== -1) {
       selectedIndexes.splice(existingPosition, 1);
     } else if (selectedIndexes.length < readingSize) {
-      prioritizeCardFace(index);
+      prepareCardFace(index);
       selectedIndexes.push(index);
     }
 
@@ -288,7 +279,7 @@
       index,
       card: shuffledDeck[index]
     }));
-    committedSpread.forEach(({ index }) => prioritizeCardFace(index));
+    committedSpread.forEach(({ index }) => prepareCardFace(index));
 
     elements.revealButton.hidden = true;
     elements.readingView.classList.add("is-complete");
@@ -448,17 +439,11 @@
 
   function createResultCardVisual(card) {
     const visual = document.createElement("div");
-    const image = document.createElement("img");
 
     visual.className = "result-card-visual";
     visual.setAttribute("aria-hidden", "true");
-    image.className = "result-card-image";
-    image.src = getCardImagePath(card);
-    image.alt = "";
-    image.decoding = "async";
-    image.draggable = false;
+    visual.style.backgroundImage = `url("${getCardImagePath(card)}")`;
 
-    visual.append(image);
     return visual;
   }
 
@@ -550,15 +535,6 @@
     window.addEventListener("resize", scheduleMobileActionsUpdate);
   }
 
-  function blockCardImageContextMenu() {
-    document.addEventListener("contextmenu", (event) => {
-      const target = event.target;
-
-      if (target instanceof Element && target.closest(".tarot-card-front, .result-card-visual")) {
-        event.preventDefault();
-      }
-    }, true);
-  }
 
   function initializeReadingOptionLights() {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -616,6 +592,5 @@
   elements.closeReadingButton.addEventListener("click", resetReading);
 
   initializeMobileReadingActions();
-  blockCardImageContextMenu();
   initializeReadingOptionLights();
 })();
