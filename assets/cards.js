@@ -27,7 +27,7 @@
     });
   }
 
-  return Object.freeze([
+  const cards = [
     card(
       "fool", "0", "✧", "The Fool",
       "A figure steps into a new journey with openness and little baggage, while the cliff keeps risk visible. The symbolic core is beginning, freedom, trust, and the need for awareness.",
@@ -358,5 +358,10 @@
         }
       }
     )
-  ]);
+  ];
+
+  return Object.freeze(cards.map((item, index) => Object.freeze({
+    ...item,
+    image: `assets/cards/${String(index).padStart(2, "0")}.webp`
+  })));
 });

@@ -6,7 +6,7 @@ A privacy-focused Major Arcana tarot reader that runs locally in your browser.
 
 ## Features
 
-- 22 Rider–Waite–Smith Major Arcana cards
+- 22 Rider–Waite–Smith Major Arcana cards with local card artwork
 - One-card and three-card readings
 - English readings and interface
 - Cryptographically shuffled deck using the Web Crypto API
