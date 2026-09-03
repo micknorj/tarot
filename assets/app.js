@@ -165,6 +165,8 @@
       const back = document.createElement("span");
       const backSeal = document.createElement("span");
       const front = document.createElement("span");
+      const frontArtwork = document.createElement("span");
+      const frontInteraction = document.createElement("span");
       const positionBadge = document.createElement("span");
 
       button.type = "button";
@@ -183,10 +185,14 @@
       front.dataset.cardId = card.id;
       front.dataset.image = getCardImagePath(card);
       front.setAttribute("aria-hidden", "true");
+      frontArtwork.className = "tarot-card-artwork";
+      frontInteraction.className = "card-artwork-interaction";
+      frontInteraction.setAttribute("aria-hidden", "true");
       positionBadge.className = "tarot-card-position";
       positionBadge.setAttribute("aria-hidden", "true");
 
       back.append(backSeal);
+      front.append(frontArtwork, frontInteraction);
       inner.append(back, front);
       button.append(inner, positionBadge);
       button.addEventListener("click", () => toggleCard(index));
@@ -241,12 +247,13 @@
 
   function prepareCardFace(index) {
     const front = elements.readingView.querySelector(`.tarot-card[data-index="${index}"] .tarot-card-front`);
+    const artwork = front?.querySelector(".tarot-card-artwork");
 
-    if (!front || front.style.backgroundImage) {
+    if (!front || !artwork || artwork.style.backgroundImage) {
       return;
     }
 
-    front.style.backgroundImage = `url("${front.dataset.image}")`;
+    artwork.style.backgroundImage = `url("${front.dataset.image}")`;
   }
 
   function toggleCard(index) {
@@ -439,10 +446,16 @@
 
   function createResultCardVisual(card) {
     const visual = document.createElement("div");
+    const artwork = document.createElement("span");
+    const interaction = document.createElement("span");
 
     visual.className = "result-card-visual";
     visual.setAttribute("aria-hidden", "true");
-    visual.style.backgroundImage = `url("${getCardImagePath(card)}")`;
+    artwork.className = "result-card-artwork";
+    artwork.style.backgroundImage = `url("${getCardImagePath(card)}")`;
+    interaction.className = "card-artwork-interaction";
+    interaction.setAttribute("aria-hidden", "true");
+    visual.append(artwork, interaction);
 
     return visual;
   }

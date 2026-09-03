@@ -845,10 +845,29 @@ h1 {
   opacity: 0;
   visibility: hidden;
   padding: 0;
-  background-color: #0c0f20;
+  background: #0c0f20;
+}
+
+.tarot-card-artwork,
+.result-card-artwork,
+.card-artwork-interaction {
+  position: absolute;
+  inset: 0;
+}
+
+.tarot-card-artwork,
+.result-card-artwork {
+  z-index: 1;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.card-artwork-interaction {
+  z-index: 2;
+  background: transparent;
 }
 
 .tarot-card.is-face-up .tarot-card-back {
@@ -1023,10 +1042,7 @@ h1 {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background-color: #0c0f20;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
+  background: #0c0f20;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
   opacity: 0;
 }
