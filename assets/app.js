@@ -30,6 +30,8 @@
   ]);
 
   const revealTiming = Object.freeze({
+    focusLead: 140,
+    focusMove: 560,
     stagger: 180,
     toEdge: 360,
     fromEdge: 420,
@@ -45,6 +47,7 @@
     readingInstruction: document.getElementById("readingInstruction"),
     deckStatus: document.getElementById("deckStatus"),
     deck: document.getElementById("deck"),
+    revealFocus: document.getElementById("revealFocus"),
     revealButton: document.getElementById("revealButton"),
     restartButton: document.getElementById("restartButton"),
     result: document.getElementById("result"),
@@ -89,6 +92,8 @@
     elements.readingView.hidden = false;
     elements.result.hidden = true;
     elements.result.classList.remove("is-visible");
+    elements.revealFocus.replaceChildren();
+    elements.revealFocus.removeAttribute("data-count");
     elements.synthesis.hidden = true;
     elements.revealButton.hidden = false;
     elements.revealButton.disabled = true;
@@ -182,7 +187,7 @@
 
   function updateDeckVisualState() {
 
-    elements.deck.querySelectorAll(".tarot-card").forEach((button) => {
+    elements.readingView.querySelectorAll(".tarot-card").forEach((button) => {
       const index = Number(button.dataset.index);
       const selectionPosition = selectedIndexes.indexOf(index);
       const selected = selectionPosition !== -1;
@@ -254,15 +259,16 @@
     }));
 
     elements.revealButton.hidden = true;
-    elements.readingView.classList.add("is-complete");
+    focusCommittedCards();
     updateDeckStatus();
     updateDeckVisualState();
 
     committedSpread.forEach((entry, order) => {
-      scheduleCardFlip(entry.index, order * revealTiming.stagger);
+      scheduleCardFlip(entry.index, revealTiming.focusLead + (order * revealTiming.stagger));
     });
 
-    const finalFlipEnd = ((committedSpread.length - 1) * revealTiming.stagger)
+    const finalFlipEnd = revealTiming.focusLead
+      + ((committedSpread.length - 1) * revealTiming.stagger)
       + revealTiming.toEdge
       + revealTiming.fromEdge;
     const resultStart = finalFlipEnd + revealTiming.faceHold;
@@ -281,9 +287,54 @@
     }, resultStart));
   }
 
+  function focusCommittedCards() {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const entries = committedSpread.map((entry) => {
+      const button = elements.deck.querySelector(`.tarot-card[data-index="${entry.index}"]`);
+      return button ? { button, rect: button.getBoundingClientRect() } : null;
+    }).filter(Boolean);
+
+    elements.revealFocus.dataset.count = String(entries.length);
+    entries.forEach(({ button }) => {
+      const placeholder = document.createElement("span");
+      placeholder.className = "tarot-card-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+      button.before(placeholder);
+      elements.revealFocus.append(button);
+    });
+    elements.readingView.classList.add("is-complete");
+
+    if (reducedMotion) {
+      return;
+    }
+
+    void elements.revealFocus.offsetWidth;
+
+    entries.forEach(({ button, rect }) => {
+      const target = button.getBoundingClientRect();
+      if (!target.width || !target.height) {
+        return;
+      }
+
+      const translateX = rect.left - target.left;
+      const translateY = rect.top - target.top;
+      const scaleX = rect.width / target.width;
+      const scaleY = rect.height / target.height;
+
+      button.animate([
+        { transform: `translate(${translateX}px, ${translateY}px) scale(${scaleX}, ${scaleY})` },
+        { transform: "translate(0, 0) scale(1)" }
+      ], {
+        duration: revealTiming.focusMove,
+        easing: "cubic-bezier(0.18, 0.76, 0.22, 1)",
+        fill: "none"
+      });
+    });
+  }
+
   function scheduleCardFlip(index, delay) {
     revealTimers.push(window.setTimeout(() => {
-      const button = elements.deck.querySelector(`.tarot-card[data-index="${index}"]`);
+      const button = elements.readingView.querySelector(`.tarot-card[data-index="${index}"]`);
       if (!button) {
         return;
       }
@@ -292,7 +343,7 @@
       button.classList.add("is-flipping-out");
 
       revealTimers.push(window.setTimeout(() => {
-        const currentButton = elements.deck.querySelector(`.tarot-card[data-index="${index}"]`);
+        const currentButton = elements.readingView.querySelector(`.tarot-card[data-index="${index}"]`);
         if (!currentButton) {
           return;
         }
@@ -303,7 +354,7 @@
         currentButton.setAttribute("aria-label", `${shuffledDeck[index].number} · ${shuffledDeck[index].name}`);
 
         revealTimers.push(window.setTimeout(() => {
-          const finishedButton = elements.deck.querySelector(`.tarot-card[data-index="${index}"]`);
+          const finishedButton = elements.readingView.querySelector(`.tarot-card[data-index="${index}"]`);
           if (!finishedButton) {
             return;
           }
@@ -425,6 +476,8 @@
     readingRevealed = false;
     revealedIndexes = new Set();
     committedSpread = [];
+    elements.revealFocus.replaceChildren();
+    elements.revealFocus.removeAttribute("data-count");
 
     document.body.classList.add("is-home");
     document.body.classList.remove("is-reading");
@@ -432,6 +485,8 @@
     elements.readingView.classList.remove("is-entering", "is-complete");
     elements.result.hidden = true;
     elements.result.classList.remove("is-visible");
+    elements.revealFocus.replaceChildren();
+    elements.revealFocus.removeAttribute("data-count");
     elements.synthesis.hidden = true;
     elements.introView.hidden = false;
     restartEntryAnimation(elements.introView, "is-returning");
