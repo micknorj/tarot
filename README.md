@@ -1,28 +1,37 @@
 # Tarot Reader
 
-Part of **Mick's Arcana**.
+Part of Mick's Arcana.
 
-A privacy-focused Major Arcana tarot reader that runs locally in your browser.
+A Major Arcana tarot reader that runs locally in your browser.
 
 ## Features
 
-- 22 Rider–Waite–Smith Major Arcana cards with local card artwork
+- 22 Rider–Waite–Smith Major Arcana cards with local artwork
 - One-card and three-card readings
-- English readings and interface
-- Cryptographically shuffled deck using the Web Crypto API
+- Cryptographic shuffling using the [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
 - Cards assigned before selection and revealed without additional randomness
-- Responsive celestial interface
-- Reduced-motion support
+- Responsive celestial-themed interface with reduced-motion support
 - No analytics, tracking, accounts, cookies or browser storage
 
-## Local processing
+## Privacy
 
-Card shuffling, selection and reading state are processed inside your browser and are not sent to a server by this application.
+Card shuffling, selection and reading state are processed locally in your browser and are not sent to a server by this application.
 
-The site is hosted using GitHub Pages, which may process standard connection information as part of hosting and security.
+The site is hosted on [GitHub Pages](https://pages.github.com/), which may process standard connection information for hosting and security.
 
 ## Tarot content
 
-Readings are based on the Rider–Waite–Smith Major Arcana and are presented as symbolic reflection rather than guaranteed predictions of future events.
+Readings use the Rider–Waite–Smith Major Arcana as their reference and are intended for symbolic reflection, not guaranteed predictions.
 
-The content approach and interpretation boundaries are documented in `docs/content-methodology.md`.
+See the [content methodology](docs/content-methodology.md) for interpretation rules and boundaries.
+
+## Limitations
+
+- Major Arcana only
+- Upright cards only; reversed meanings are not included
+- English only
+- Readings do not establish future events, medical conditions, legal outcomes, financial returns or another person's thoughts as fact
+
+## License
+
+Licensed under the [MIT License](LICENSE.txt).
