@@ -530,9 +530,20 @@
       return;
     }
 
-    const rect = elements.readingActionsSlot.getBoundingClientRect();
-    const slotVisible = rect.bottom > 0 && rect.top < window.innerHeight;
-    elements.readingActions.classList.toggle("is-mobile-floating", !slotVisible);
+    const slotRect = elements.readingActionsSlot.getBoundingClientRect();
+    const wasFloating = elements.readingActions.classList.contains("is-mobile-floating");
+
+    if (!wasFloating) {
+      elements.readingActions.classList.add("is-mobile-floating");
+    }
+
+    const dockTop = elements.readingActions.getBoundingClientRect().top;
+
+    if (!wasFloating) {
+      elements.readingActions.classList.remove("is-mobile-floating");
+    }
+
+    elements.readingActions.classList.toggle("is-mobile-floating", slotRect.top > dockTop);
   }
 
   function scheduleMobileActionsUpdate() {
