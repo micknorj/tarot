@@ -1,0 +1,651 @@
+:root {
+  color-scheme: dark;
+  --about-icon: #d4c7ac;
+  --focus: #ffe7a6;
+  --background: #0c0915;
+  --text: #f5f0e6;
+  --muted: #c8beaf;
+  --gold: #d9bd76;
+  --border: rgb(217 189 118 / 30%);
+  --gold-light: #f2dda5;
+  --display-title-size: 3rem;
+  --ease-out: cubic-bezier(.18,.76,.22,1);
+}
+
+html {
+  min-height: 100%;
+  background: var(--background);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  background: var(--background);
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 27rem 25rem at 2% 28%, #59458433, transparent),
+    radial-gradient(ellipse 20rem 18rem at 97% 74%, #a5793721, transparent);
+}
+
+.ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px at 7% 13%, #ffedc1, transparent),
+    radial-gradient(1.5px at 16% 76%, #d0a779, transparent),
+    radial-gradient(1px at 22% 37%, #ffedc1, transparent),
+    radial-gradient(1px at 29% 89%, #fff6df, transparent),
+    radial-gradient(1px at 64% 31%, #ffedc1, transparent),
+    radial-gradient(2px at 71% 68%, #d0a779, transparent),
+    radial-gradient(1px at 79% 16%, #ffedc1, transparent),
+    radial-gradient(1px at 86% 47%, #fff6df, transparent),
+    radial-gradient(1.5px at 92% 85%, #d0a779, transparent);
+  opacity: .58;
+}
+
+.celestial-dial {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -54%;
+  width: clamp(24rem, 110svh - 18rem, 64rem);
+  color: var(--gold);
+  background: radial-gradient(closest-side, #b68e4e30, #54407720 44%, transparent 73%);
+  opacity: .84;
+  transition: opacity 480ms ease;
+}
+
+.is-reading .celestial-dial { opacity: .24; }
+.orbit { animation: orbit 248s linear infinite; }
+.meridian { animation: orbit 185s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+.shell {
+  position: relative;
+  z-index: 1;
+  width: min(1220px, calc(100% - 2rem));
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 0 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding-block: 11rem min(11rem, max(3rem, 60svh - 18rem));
+}
+
+body.is-reading .shell {
+  place-items: start center;
+  padding-block: 4.75rem 3rem;
+}
+
+.hero {
+  position: relative;
+  width: min(56rem, 100%);
+  text-align: center;
+  animation: heroEnter 780ms var(--ease-out) both;
+}
+
+h1,
+h2,
+h3,
+p {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+}
+
+h1 {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 4.5rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 0.96;
+  letter-spacing: -.055em;
+}
+
+.hero-copy {
+  max-width: 735px;
+  margin: 1.25rem auto 0;
+  text-wrap: balance;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.reading-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.reading-option {
+  min-height: 8.5rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  border: 0;
+  border-radius: var(--outer-radius);
+  padding: 1.5rem;
+  text-align: left;
+  background: #201a30;
+  transition: background-color var(--motion);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.reading-option:nth-child(1) {
+  animation: optionEnter 780ms var(--ease-out) 330ms both;
+}
+
+.reading-option:nth-child(2) {
+  animation: optionEnter 780ms var(--ease-out) 430ms both;
+}
+
+.reading-option-count {
+  width: 3.75rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gold-light);
+  border: 1px solid rgb(217 189 118 / 45%);
+  font-size: 1.625rem;
+  font-weight: 450;
+  line-height: 1;
+}
+
+@media (min-width: 641px) {
+  .reading-option-copy { align-self: start; margin-block: 1rem; }
+}
+
+.reading-option strong,
+.reading-option small {
+  display: block;
+}
+
+.reading-option strong {
+  color: var(--text);
+  margin-bottom: calc(2 * var(--space));
+  font-size: 1.125rem;
+  letter-spacing: 0.01em;
+}
+
+.reading-option small {
+  color: var(--muted);
+  font-size: var(--small);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.reading-option-count,
+.reading-option-copy {
+  pointer-events: none;
+}
+
+.reading-view {
+  width: min(1180px, 100%);
+}
+
+#selection { container-type: inline-size; }
+
+/* Keep the information button clear of the deck as it scrolls. */
+body.is-reading .about-open { position: absolute; }
+
+#readingInstruction,
+#resultTitle {
+  font-size: var(--display-title-size);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  max-width: fit-content;
+}
+
+.deck-status {
+  display: grid;
+  margin-top: .75rem;
+  min-height: 1.55rem;
+  margin-bottom: 1.15rem;
+  color: var(--muted);
+  font-size: var(--small);
+}
+
+.deck-status span { grid-area: 1 / 1; }
+.deck-status [aria-hidden=true] { visibility: hidden; }
+
+.deck-stage {
+  position: relative;
+  overflow: hidden;
+  padding: 1.15rem;
+  border-radius: var(--outer-radius);
+  background: #1b1529;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 0.58rem;
+  perspective: 1400px;
+}
+
+.tarot-card {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 300 / 527;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  scroll-margin-block: 5rem 9rem;
+}
+
+.deck .tarot-card {
+  animation: dealCard 720ms var(--ease-out) both;
+  animation-delay: calc(var(--card-order) * 6ms);
+}
+
+#selection[inert] { opacity: 0; }
+#selection[inert] .tarot-card[aria-pressed=true] { visibility: hidden; }
+
+.tarot-card:focus-visible { outline-offset: 2px; border-radius: var(--radius); }
+.tarot-card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+.tarot-card-back {
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at center, rgba(217, 189, 118, 0.16), transparent 30%),
+    repeating-radial-gradient(circle at center, transparent 0 10%, rgba(217, 189, 118, 0.085) 11%, transparent 12%),
+    linear-gradient(145deg, #241d3899, #130f2380 72%), #19132a;
+}
+
+.tarot-card-back::before,
+.tarot-card-back::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+.tarot-card-back::after {
+  inset: 24%;
+  transform: rotate(0deg);
+}
+
+.tarot-card-seal {
+  position: relative;
+  z-index: 2;
+  color: rgba(242, 221, 165, 0.9);
+  font-size: clamp(0.72rem, 1.2vw, 1rem);
+}
+
+.deck .tarot-card-back { transition: background-color var(--motion), border-color var(--motion); }
+@media (hover: hover) {
+  .tarot-card:hover .tarot-card-back { border-color: var(--gold-light); background-color: #362a47; }
+}
+.tarot-card[aria-pressed=true] .tarot-card-back {
+  background: #0e0a17;
+  border-color: rgb(217 189 118 / 53%);
+}
+.tarot-card[aria-pressed=true] .tarot-card-back::before,
+.tarot-card[aria-pressed=true] .tarot-card-back::after { opacity: .36; }
+.tarot-card[aria-pressed=true] .tarot-card-seal { visibility: hidden; }
+
+.result-card-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.result-card-artwork.is-reversed {
+  rotate: 180deg;
+}
+
+.tarot-card-position {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  z-index: 5;
+  width: min(78%, 3rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+  background: #0e0a17;
+  font-size: min(1.375rem, 5.75vw);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 180ms ease;
+}
+
+.tarot-card[aria-pressed=true] .tarot-card-position {
+  opacity: 1;
+}
+
+.reading-actions,
+.result-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.primary-button {
+  position: relative;
+  min-width: 190px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.92rem 1.55rem;
+  color: #150e1e;
+  background: var(--gold);
+  font-weight: 780;
+  cursor: pointer;
+  transition: opacity var(--motion), background var(--motion);
+}
+
+.primary-button:not(:disabled):hover {
+  background: var(--gold-light);
+}
+
+.primary-button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  min-width: 132px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.3rem;
+  color: var(--gold-light);
+  background: #21192f;
+  cursor: pointer;
+  transition: background var(--motion);
+}
+
+.secondary-button:hover {
+  background: #322641;
+}
+
+.result-heading {
+  margin-bottom: 1.5rem;
+  animation: fadeUp 420ms var(--ease-out) 160ms backwards;
+}
+
+.result-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.result-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(148px,18vw,205px) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(1.35rem,3vw,2.4rem);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  --delay: calc(var(--result-order) * 70ms);
+}
+
+.result-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #211930;
+  border-radius: var(--outer-radius);
+  animation: fadeIn 420ms ease 200ms backwards;
+}
+
+.result-card-visual {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 300 / 527;
+  transform-origin: top left;
+  perspective: 850px;
+}
+
+.result-card-artwork,
+.result-card-visual .tarot-card-back {
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  animation: turn 580ms cubic-bezier(.36,.12,.26,1) backwards;
+}
+
+.result-card-visual .tarot-card-back {
+  color: var(--gold);
+  transform: rotateY(180deg);
+  animation-name: turnBack;
+}
+
+.result-card-copy {
+  animation: fadeUp 420ms var(--ease-out) calc(430ms + var(--delay)) backwards;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.result-card h3 {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin: 0.18rem 0 0.95rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.result-card p,
+.synthesis p:last-child {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #d9d2c5;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.result-card .card-summary {
+  margin-top: 0.8rem;
+  color: var(--gold-light);
+}
+
+.synthesis h3,
+.position-label {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  color: var(--gold);
+  font-size: var(--support);
+  font-weight: 760;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.synthesis {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .75rem;
+  align-items: center;
+  margin: 1.25rem 0 0;
+  overflow: hidden;
+  border-radius: var(--outer-radius);
+  padding: clamp(1.45rem, 3vw, 2.2rem);
+  background: #2b2039;
+}
+
+.synthesis, .result-actions {
+  animation: fadeUp 420ms var(--ease-out) 620ms backwards;
+}
+
+.synthesis-mark {
+  width: 2rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 1.125rem;
+  color: var(--gold-light);
+}
+
+.synthesis p { grid-column: 1 / -1; }
+
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(22px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes optionEnter {
+  from { opacity: 0; transform: translateY(22px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dealCard {
+  from { opacity: 0; transform: translateY(34px) rotateX(8deg) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+
+@keyframes turn { from { transform: rotateY(-180deg); } to { transform: rotateY(0deg); } }
+@keyframes turnBack { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+@keyframes fadeIn { from { opacity: 0; } }
+
+.reading-option:hover, .reading-option:active {
+  background-color: #302540;
+}
+
+@media (min-width: 60rem) {
+  .result-cards:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .result-cards:has(> :nth-child(3)) .result-card {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+  .result-cards:has(> :nth-child(3)) .result-card-visual {
+    width: min(100%, 10rem);
+    justify-self: center;
+  }
+}
+
+@media (min-width: 761px) {
+  body.is-reading .shell {
+    padding-top: clamp(4.75rem, 9vh, 7rem);
+  }
+}
+
+@media (max-width: 1040px) {
+  .deck { grid-template-columns: repeat(11,minmax(0,1fr)); }
+}
+
+@media (max-width: 820px) {
+  .deck { grid-template-columns: repeat(8,minmax(0,1fr)); }
+}
+
+@media (max-width: 760px) {
+
+  .reading-actions {
+    position: sticky;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 3;
+    margin-inline: auto;
+    max-width: 26rem;
+    gap: .75rem;
+  }
+
+  .reading-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: .75rem;
+    box-shadow: 0 .3rem 1.25rem #090615a6;
+  }
+
+  .reading-actions .primary-button { flex-grow: 1.4; }
+  .reading-actions .primary-button:disabled {
+    background: #574e47;
+    color: #e1d7c8;
+    opacity: 1;
+  }
+  .reading-actions .secondary-button { background: #392d4b; }
+  .reading-actions .secondary-button:hover { background: #48395a; }
+
+  .result-card { grid-template-columns: 1fr; }
+  .result-card-visual { width: min(220px,100%); justify-self: center; }
+
+}
+
+@media (max-width: 640px) {
+  :root { --display-title-size: 2rem; }
+  body { min-height: 100svh; }
+  .shell { padding-block: 4.5rem; }
+  .celestial-dial { width: clamp(23rem, 56svh, 36rem); }
+  body.is-reading .shell { padding-top: 4.25rem; }
+  h1 { font-size: 3rem; }
+
+  .reading-options { grid-template-columns: 1fr; }
+
+  .deck-stage { padding: .8rem; }
+
+  .deck { grid-template-columns: repeat(auto-fit, minmax(max(2rem, 15%), 1fr)); gap: .5rem; }
+}
+
+@media (max-width: 390px) {
+  .shell { width: min(100% - 1.2rem,1220px); }
+
+  .deck { grid-template-columns: repeat(auto-fit, minmax(max(2rem, 17%), 1fr)); }
+}
+
+@media (max-width: 24rem) {
+  .reading-option { gap: .75rem; padding: 1rem; }
+  .reading-option-count { width: 3rem; font-size: 1.5rem; }
+  .reading-actions { gap: .5rem; }
+  .reading-actions button { padding-inline: var(--space); }
+  .result-card, .synthesis { padding: 1rem; }
+}
+
+@container (max-width: 13rem) {
+  .reading-actions { position: static; flex-direction: column; }
+  .reading-actions button { width: 100%; border-radius: var(--radius); }
+}

@@ -4,126 +4,124 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#080914">
+  <meta name="theme-color" content="#0c0915">
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'none'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'"
   >
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="A private Major Arcana tarot reading experience with no accounts, analytics, storage, or external runtime services.">
+  <meta name="description" content="Explore a question with a private one-card or three-card reading from the full Rider–Waite–Smith deck.">
   <title>Tarot · Mick's Arcana</title>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="../design/src/base.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="src/styles.css">
 </head>
-<body class="is-home">
+<body>
   <div class="ambient" aria-hidden="true">
-    <span class="aurora aurora-one"></span>
-    <span class="aurora aurora-two"></span>
-    <span class="celestial-ring ring-two"></span>
-    <div class="celestial-dial" aria-hidden="true">
-      <span class="dial-aura"></span>
-      <span class="celestial-dial-layer dial-boundary"></span>
-      <span class="celestial-dial-layer dial-ticks"></span>
-      <span class="celestial-dial-layer dial-zodiac"></span>
-      <span class="celestial-dial-layer dial-cross"></span>
-      <span class="celestial-dial-layer dial-triangles"></span>
-      <span class="celestial-dial-layer dial-diamond"></span>
-      <span class="celestial-dial-layer dial-orbit"></span>
-      <span class="celestial-dial-layer dial-constellation"></span>
-      <span class="celestial-dial-layer dial-phases"></span>
-      <span class="celestial-dial-layer dial-core-orbit"></span>
-      <span class="celestial-dial-core">✦</span>
-    </div>
-    <span class="stars-static"></span>
+    <svg class="celestial-dial" viewBox="-505 -505 1010 1010" fill="none" stroke="currentColor" focusable="false">
+      <defs>
+        <g id="sector">
+          <path d="M0 90V326 M-17 327l-2 20 M17 327l2 20" opacity=".18"/>
+          <path d="M0 247v38" stroke-width="9" opacity=".32"/>
+          <path d="M-38 278l-3 24 M38 278l3 24" stroke-width="3" opacity=".21"/>
+          <circle cy="157" r="5" fill="currentColor" opacity=".51"/>
+        </g>
+        <g id="quarter">
+          <use href="#sector"/><use href="#sector" transform="rotate(30)"/><use href="#sector" transform="rotate(60)"/>
+        </g>
+      </defs>
+      <circle r="500" opacity=".26"/>
+      <circle r="390" opacity=".15"/>
+      <circle r="270" opacity=".11"/>
+      <circle r="160" opacity=".18"/>
+      <circle r="110" opacity=".28"/>
+      <circle r="55" opacity=".34"/>
+      <g class="orbit">
+        <circle r="340" stroke-width="45" pathLength="600" stroke-dasharray=".62 9.38" opacity=".29"/>
+        <circle r="310" stroke-dasharray="2 3" opacity=".26"/>
+        <circle cy="310" r="4" fill="#221a26" opacity=".8"/>
+        <circle cy="-310" r="4" fill="#221a26" opacity=".8"/>
+        <path d="M0 -237 205 118H-205Z M0 237 205 -118H-205Z" opacity=".12"/>
+      </g>
+      <g class="meridian">
+        <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+        <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+        <path d="M-176 -176H176V176H-176Z M0 220 220 0 0 -220 -220 0Z" opacity=".14"/>
+        <circle r="3" cx="110" fill="currentColor" opacity=".75"/>
+        <circle r="2.5" cx="-110" fill="currentColor" opacity=".75"/>
+      </g>
+    </svg>
   </div>
 
   <main class="shell">
     <section class="hero" id="introView">
-      <p class="eyebrow">Major Arcana · 22 cards</p>
-      <h1>
-        <span class="title-line">Keep the question with you.</span>
-        <span class="title-line">Let the cards meet it.</span>
-      </h1>
-      <p class="hero-copy">
-        Hold your question in mind. Choose the reading that feels right.
-      </p>
+      <h1>Tarot</h1>
+      <p class="hero-copy">What would you like some guidance on?</p>
 
       <div class="reading-options" role="group" aria-label="Reading type">
         <button class="reading-option" type="button" data-reading-size="1">
-          <span class="reading-option-glow" aria-hidden="true"></span>
-          <span class="reading-option-count">1</span>
+          <span class="reading-option-count" aria-hidden="true">1</span>
           <span class="reading-option-copy">
             <strong>One card</strong>
-            <small>A focused answer for the question you hold</small>
+            <small>A closer look at one question.</small>
           </span>
-          <span class="reading-option-arrow" aria-hidden="true">↗</span>
         </button>
 
         <button class="reading-option" type="button" data-reading-size="3">
-          <span class="reading-option-glow" aria-hidden="true"></span>
-          <span class="reading-option-count">3</span>
+          <span class="reading-option-count" aria-hidden="true">3</span>
           <span class="reading-option-copy">
             <strong>Three cards</strong>
-            <small>Situation, challenge, and the next step</small>
+            <small>Your situation, a challenge and a way forward.</small>
           </span>
-          <span class="reading-option-arrow" aria-hidden="true">↗</span>
         </button>
       </div>
-
-      <p class="privacy-note">
-        Your question stays with you. This website uses no analytics, cookies, browser storage, accounts, or external runtime services.
-      </p>
     </section>
 
     <section class="reading-view" id="readingView" hidden>
-      <div class="reading-heading">
-        <div>
-          <p class="eyebrow" id="readingEyebrow"></p>
-          <h2 id="readingInstruction"></h2>
+      <div id="selection">
+        <h2 id="readingInstruction" tabindex="-1"></h2>
+        <div class="deck-status" aria-live="polite" aria-atomic="true" id="deckStatus"></div>
+        <div class="deck-stage">
+          <div class="deck" id="deck" role="group" aria-label="Tarot deck"></div>
         </div>
-      </div>
-
-      <div class="deck-status" aria-live="polite" id="deckStatus"></div>
-      <div class="deck-stage">
-        <div class="deck" id="deck" aria-label="Tarot deck"></div>
-        <div class="reveal-focus" id="revealFocus" aria-hidden="true"></div>
-      </div>
-
-      <div class="reading-actions-slot" id="readingActionsSlot">
         <div class="reading-actions">
-          <button class="primary-button" type="button" id="revealButton" disabled>
-            <span>Reveal reading</span>
-          </button>
-          <button class="secondary-button" type="button" id="restartButton">Start over</button>
+          <button class="primary-button" type="button" id="revealButton" disabled>Reveal reading</button>
+          <button class="secondary-button" type="button" id="restartButton">Go back</button>
         </div>
       </div>
 
       <section class="result" id="result" hidden aria-live="polite">
         <div class="result-heading">
-          <p class="eyebrow">The cards you chose</p>
-          <h2>Take your time. Read what they bring into focus.</h2>
+          <h2 id="resultTitle" tabindex="-1">Your reading</h2>
         </div>
         <div id="resultCards" class="result-cards"></div>
         <article class="synthesis" id="synthesis" hidden>
           <div class="synthesis-mark" aria-hidden="true">✦</div>
-          <div>
-            <p class="eyebrow">Read together</p>
-            <p id="synthesisText"></p>
-          </div>
+          <h3>Summary</h3>
+          <p id="synthesisText"></p>
         </article>
         <div class="result-actions">
           <button class="secondary-button" type="button" id="closeReadingButton">
-            <span>Close the reading</span>
+            Begin another reading
           </button>
         </div>
       </section>
     </section>
   </main>
 
-  <p class="local-note">Tarot is presented as symbolic reflection, not a guarantee of future events.</p>
-  <footer class="site-credit">© 2026 micknorj · Mick's Arcana · <a href="https://github.com/micknorj" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
+  <button class="about-open" type="button" aria-label="About Tarot" aria-haspopup="dialog">ⓘ</button>
+  <dialog class="about" aria-label="About Tarot" closedby="none">
+    <button type="button" class="about-close" aria-label="Close About" autofocus>×</button>
+    <div class="about-copy">
+      <p>Think of a question you’d like to explore. A reversed card offers a different perspective on the same theme. Use the reading to reflect on the choices you have. It can’t tell you what will happen.</p>
+      <p>Your browser shuffles the cards and keeps your reading in this tab. Once the deck has loaded, you can keep reading offline. Nothing you choose is saved or sent to us.</p>
+      <p>The 78 illustrations are by Pamela Colman Smith for the Rider–Waite–Smith deck, created with Arthur Edward Waite.</p>
+      <p>The site’s host, GitHub Pages, may process details about your connection.</p>
+      <p>© 2026 micknorj · Mick’s Arcana · <a href="https://github.com/micknorj/tarot" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </div>
+  </dialog>
 
-  <script src="assets/core.js" defer></script>
-  <script src="assets/cards.js" defer></script>
-  <script src="assets/app.js" defer></script>
+  <script src="src/core.js" defer></script>
+  <script src="src/cards.js" defer></script>
+  <script src="src/app.js" defer></script>
 </body>
 </html>

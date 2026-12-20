@@ -1,37 +1,22 @@
 # Tarot Reader
 
-Part of Mick's Arcana.
+Tarot Reader is part of Mick’s Arcana. Think of a question and draw one card for a focused reflection. Draw three to consider your situation, a potential difficulty and what you could try next. Select a numbered card again to remove it before you see the reading.
 
-A Major Arcana tarot reader that runs locally in your browser.
+## Use and develop
 
-## Features
+Open `index.html` in a modern browser. The reader uses Web Crypto to shuffle and determine orientations before selection. No build or package installation is required. To check a change, try both reading sizes, remove and reselect a card, then reveal the reading and check the images and titles. With the local test suite present, `node --test` also checks the deck, image mappings, interpretations and shuffle.
 
-- 22 Rider–Waite–Smith Major Arcana cards with local artwork
-- One-card and three-card readings
-- Cryptographic shuffling using the [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
-- Cards assigned before selection and revealed without additional randomness
-- Responsive celestial-themed interface with reduced-motion support
-- No analytics, tracking, accounts, cookies or browser storage
+The reader requests all 78 illustrations in deck order, keeping your choices private. Once the artwork has loaded, readings work offline in the open tab.
 
-## Privacy
+## Interpretations and credits
 
-Card shuffling, selection and reading state are processed locally in your browser and are not sent to a server by this application.
+Each card has an upright and a reversed interpretation. In a three-card reading, the first card describes your situation, the second explores a possible difficulty and the third offers a way to respond. The summary brings the three together. Use these readings for reflection. They cannot predict events or reveal another person’s thoughts.
 
-The site is hosted on [GitHub Pages](https://pages.github.com/), which may process standard connection information for hosting and security.
+- Pamela Colman Smith illustrated the historic Rider–Waite–Smith deck. The original 22 Major Arcana are joined by 56 matching faces from the owner-supplied set, used with permission. Only the optimized WebP images are included. The card backs are drawn by the site. [Source filenames and earlier scan references](assets/cards/sources.tsv) · [Deck history at the V&A](https://www.vam.ac.uk/articles/tarot-cards)
+- These contemporary interpretations draw on A. E. Waite’s [symbolism](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_2) and [traditional card meanings](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_3) in *The Pictorial Key to the Tarot*.
 
-## Tarot content
+The application is licensed under the [MIT License](LICENSE).
 
-Readings use the Rider–Waite–Smith Major Arcana as their reference and are intended for symbolic reflection, not guaranteed predictions.
+## Shared styles
 
-See the [content methodology](docs/content-methodology.md) for interpretation rules and boundaries.
-
-## Limitations
-
-- Major Arcana only
-- Upright cards only; reversed meanings are not included
-- English only
-- Readings do not establish future events, medical conditions, legal outcomes, financial returns or another person's thoughts as fact
-
-## License
-
-Licensed under the [MIT License](LICENSE.txt).
+Keep [design](https://github.com/micknorj/design) beside this folder. Open `index.html` directly or serve only this site’s public files under `/tarot/` and the shared CSS under `/design/src/`. GitHub Pages serves the same live styles and may process connection information. The page sends no referrer.

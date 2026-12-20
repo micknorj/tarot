@@ -10,8 +10,9 @@
   "use strict";
 
   function secureRandomInt(maxExclusive, cryptoObject) {
-    if (!Number.isSafeInteger(maxExclusive) || maxExclusive <= 0) {
-      throw new RangeError("maxExclusive must be a positive safe integer.");
+    const range = 0x100000000;
+    if (!Number.isInteger(maxExclusive) || maxExclusive < 1 || maxExclusive > range) {
+      throw new RangeError("maxExclusive must be between 1 and 2^32.");
     }
 
     const cryptoApi = cryptoObject || globalThis.crypto;
@@ -19,7 +20,6 @@
       throw new Error("A cryptographically secure random source is required.");
     }
 
-    const range = 0x100000000;
     const limit = range - (range % maxExclusive);
     const buffer = new Uint32Array(1);
     let value;
@@ -47,8 +47,22 @@
     return shuffled;
   }
 
+  function dealDeck(cards, cryptoObject) {
+    return shuffleDeck(cards, cryptoObject).map((card) => ({
+      card,
+      orientation: secureRandomInt(2, cryptoObject) === 0 ? "upright" : "reversed"
+    }));
+  }
+
+  function summarizeSpread(spread) {
+    const [context, challenge, response] = spread.map(({ card, orientation }) => card[orientation]);
+    return `${context.situation}, ${challenge.obstacle}. ${response.direction}`;
+  }
+
   return Object.freeze({
+    summarizeSpread,
     secureRandomInt,
-    shuffleDeck
+    shuffleDeck,
+    dealDeck
   });
 });
